@@ -5,7 +5,9 @@ namespace AdvancedJsonRpc;
 
 use JsonMapper;
 use JsonMapper_Exception;
+use phpDocumentor\Reflection\DocBlock\Tags\Param;
 use phpDocumentor\Reflection\DocBlockFactory;
+use phpDocumentor\Reflection\Type;
 use phpDocumentor\Reflection\Types;
 use ReflectionException;
 use ReflectionMethod;
@@ -141,7 +143,7 @@ class Dispatcher
                         }
                     } else if (is_array($value) && isset($docBlock)) {
                         // Get the array type from the DocBlock
-                        $type = $paramTags[$position]->getType();
+                        $type = $this->resolveParamTagType($paramTags, $parameters[$position]->getName(), $position);
                         // For union types, use the first one that is a class array (often it is SomeClass[]|null)
                         if ($type instanceof Types\Compound) {
                             for ($i = 0; $t = $type->get($i); $i++) {
@@ -171,5 +173,21 @@ class Dispatcher
         ksort($args);
         $result = $obj->$fn(...$args);
         return $result;
+    }
+
+    /**
+     * Finds the tag by parameter name, with a fallback to its position for tags without a matching name
+     *
+     * @param \phpDocumentor\Reflection\DocBlock\Tag[] $paramTags
+     */
+    private function resolveParamTagType(array $paramTags, string $name, int $position): ?Type
+    {
+        foreach ($paramTags as $paramTag) {
+            if ($paramTag instanceof Param && $paramTag->getVariableName() === $name) {
+                return $paramTag->getType();
+            }
+        }
+        $paramTag = $paramTags[$position] ?? null;
+        return $paramTag instanceof Param ? $paramTag->getType() : null;
     }
 }

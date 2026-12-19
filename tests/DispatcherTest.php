@@ -50,6 +50,20 @@ class DispatcherTest extends TestCase
         $this->assertEquals($this->calls, [new MethodCall('someMethodWithArrayParamTag', [[new Argument('whatever')]])]);
     }
 
+    public function testCallMethodWithArrayParamTagOnSecondArg()
+    {
+        $result = $this->dispatcher->dispatch((string)new Request(1, 'someMethodWithArrayParamTagOnSecondArg', ['arg' => new Argument('first'), 'args' => [new Argument('second')]]));
+        $this->assertEquals('Hello World', $result);
+        $this->assertEquals($this->calls, [new MethodCall('someMethodWithArrayParamTagOnSecondArg', [new Argument('first'), [new Argument('second')]])]);
+    }
+
+    public function testCallMethodWithDifferentlyNamedParamTag()
+    {
+        $result = $this->dispatcher->dispatch((string)new Request(1, 'someMethodWithDifferentlyNamedParamTag', ['args' => [new Argument('whatever')]]));
+        $this->assertEquals('Hello World', $result);
+        $this->assertEquals($this->calls, [new MethodCall('someMethodWithDifferentlyNamedParamTag', [[new Argument('whatever')]])]);
+    }
+
     public function testCallMethodWithMissingArgument()
     {
         $result = $this->dispatcher->dispatch((string)new Request(1, 'someMethodWithDifferentlyTypedArgs', ['arg2' => 0]));

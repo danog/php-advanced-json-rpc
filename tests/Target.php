@@ -44,6 +44,24 @@ class Target
         return 'Hello World';
     }
 
+    /**
+     * @param Argument[] $args
+     */
+    public function someMethodWithArrayParamTagOnSecondArg(Argument $arg, array $args)
+    {
+        $this->calls[] = new MethodCall('someMethodWithArrayParamTagOnSecondArg', func_get_args());
+        return 'Hello World';
+    }
+
+    /**
+     * @param Argument[] $differentName
+     */
+    public function someMethodWithDifferentlyNamedParamTag(array $args)
+    {
+        $this->calls[] = new MethodCall('someMethodWithDifferentlyNamedParamTag', func_get_args());
+        return 'Hello World';
+    }
+
     public function someMethodWithDifferentlyTypedArgs(?string $arg1 = null, ?int $arg2 = null)
     {
         $this->calls[] = new MethodCall('someMethodWithDifferentlyTypedArgs', func_get_args());
