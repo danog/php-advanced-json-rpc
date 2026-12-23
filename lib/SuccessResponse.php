@@ -12,10 +12,8 @@ class SuccessResponse extends Response
     /**
      * This member is REQUIRED on success. This member MUST NOT exist if there was an error invoking the method. The
      * value of this member is determined by the method invoked on the Server.
-     *
-     * @var mixed
      */
-    public $result;
+    public mixed $result;
 
     /**
      * A message is considered a SuccessResponse if it has an ID and either a result

@@ -25,10 +25,8 @@ class Error extends Exception
     /**
      * A Primitive or Structured value that contains additional information about the error. This may be omitted. The
      * value of this member is defined by the Server (e.g. detailed error information, nested errors etc.).
-     *
-     * @var mixed
      */
-    public $data;
+    public mixed $data;
 
     public function __construct(string $message, int $code, $data = null, ?Throwable $previous = null)
     {

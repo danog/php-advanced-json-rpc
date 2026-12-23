@@ -10,10 +10,8 @@ abstract class Message
 {
     /**
      * A String specifying the version of the JSON-RPC protocol. MUST be exactly "2.0".
-     *
-     * @var string
      */
-    public $jsonrpc = '2.0';
+    public string $jsonrpc = '2.0';
 
     /**
      * Returns the appropriate Message subclass

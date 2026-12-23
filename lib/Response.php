@@ -12,10 +12,8 @@ abstract class Response extends Message
     /**
      * This member is REQUIRED. It MUST be the same as the value of the id member in the Request Object. If there was an
      * error in detecting the id in the Request object (e.g. Parse error/Invalid Request), it MUST be Null.
-     *
-     * @var int|string
      */
-    public $id;
+    public int|string|null $id;
 
     /**
      * A message is considered a Response if it has an ID and either a result or an error
