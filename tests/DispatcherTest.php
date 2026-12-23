@@ -9,9 +9,9 @@ use AdvancedJsonRpc\{Dispatcher, Request};
 
 final class DispatcherTest extends TestCase
 {
-    private $calls;
-    private $callsOfNestedTarget;
-    private $dispatcher;
+    private array $calls;
+    private array $callsOfNestedTarget;
+    private Dispatcher $dispatcher;
 
     public function setUp(): void
     {
