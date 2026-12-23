@@ -50,7 +50,6 @@ class Request extends Message
 
     /**
      * @param string|int $id
-     * @param string $method
      * @param object|array $params
      */
     public function __construct($id, string $method, $params = null)

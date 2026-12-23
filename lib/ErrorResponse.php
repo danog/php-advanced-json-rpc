@@ -29,7 +29,6 @@ class ErrorResponse extends Response
 
     /**
      * @param int|string $id
-     * @param \AdvancedJsonRpc\Error $error
      */
     public function __construct($id, Error $error)
     {

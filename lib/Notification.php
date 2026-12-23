@@ -44,7 +44,6 @@ class Notification extends Message
     }
 
     /**
-     * @param string $method
      * @param mixed $params
      */
     public function __construct(string $method, $params = null)
