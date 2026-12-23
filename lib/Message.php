@@ -6,7 +6,7 @@ namespace AdvancedJsonRpc;
 /**
  * Base message
  */
-abstract class Message
+abstract class Message implements \Stringable
 {
     /**
      * A String specifying the version of the JSON-RPC protocol. MUST be exactly "2.0".
