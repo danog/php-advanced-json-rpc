@@ -21,7 +21,7 @@ abstract class Message implements \Stringable
      * @param string $msg
      * @return Message
      */
-    public static function parse(string $msg): Message
+    public static function parse(string $msg): self
     {
         $decoded = json_decode($msg);
         if (json_last_error() !== JSON_ERROR_NONE) {
