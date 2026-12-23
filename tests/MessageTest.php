@@ -9,7 +9,7 @@ use AdvancedJsonRpc\{Message, Request, Response, SuccessResponse, ErrorResponse,
 
 final class MessageTest extends TestCase
 {
-    public function testParseRequest()
+    public function testParseRequest(): void
     {
         $msg = Message::parse('{"jsonrpc": "2.0", "method": "subtract", "params": [42, 23], "id": 1}');
         $this->assertInstanceOf(Request::class, $msg);
@@ -21,7 +21,7 @@ final class MessageTest extends TestCase
         ], get_object_vars($msg));
     }
 
-    public function testParseNotification()
+    public function testParseNotification(): void
     {
         $msg = Message::parse('{"jsonrpc": "2.0", "method": "update", "params": [1,2,3,4,5]}');
         $this->assertInstanceOf(Notification::class, $msg);
@@ -32,7 +32,7 @@ final class MessageTest extends TestCase
         ], get_object_vars($msg));
     }
 
-    public function testParseSuccessResponse()
+    public function testParseSuccessResponse(): void
     {
         $msg = Message::parse('{"jsonrpc": "2.0", "result": 19, "id": 1}');
         $this->assertInstanceOf(SuccessResponse::class, $msg);
@@ -43,7 +43,7 @@ final class MessageTest extends TestCase
         ], get_object_vars($msg));
     }
 
-    public function testParseErrorResponse()
+    public function testParseErrorResponse(): void
     {
         $msg = Message::parse('{"jsonrpc": "2.0", "error": {"code": -32602, "message": "invalid params"}, "id": 1}');
         $this->assertInstanceOf(ErrorResponse::class, $msg);

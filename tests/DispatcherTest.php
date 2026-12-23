@@ -22,49 +22,49 @@ final class DispatcherTest extends TestCase
         $this->dispatcher = new Dispatcher($target);
     }
 
-    public function testCallMethodWithoutArgs()
+    public function testCallMethodWithoutArgs(): void
     {
         $result = $this->dispatcher->dispatch((string)new Request(1, 'someMethodWithoutArgs'));
         $this->assertEquals('Hello World', $result);
         $this->assertEquals($this->calls, [new MethodCall('someMethodWithoutArgs', [])]);
     }
 
-    public function testCallMethodWithTypeHintWithPositionalArgs()
+    public function testCallMethodWithTypeHintWithPositionalArgs(): void
     {
         $result = $this->dispatcher->dispatch((string)new Request(1, 'someMethodWithTypeHint', [new Argument('whatever')]));
         $this->assertEquals('Hello World', $result);
         $this->assertEquals($this->calls, [new MethodCall('someMethodWithTypeHint', [new Argument('whatever')])]);
     }
 
-    public function testCallMethodWithTypeHintWithNamedArgs()
+    public function testCallMethodWithTypeHintWithNamedArgs(): void
     {
         $result = $this->dispatcher->dispatch((string)new Request(1, 'someMethodWithTypeHint', ['arg' => new Argument('whatever')]));
         $this->assertEquals('Hello World', $result);
         $this->assertEquals($this->calls, [new MethodCall('someMethodWithTypeHint', [new Argument('whatever')])]);
     }
 
-    public function testCallMethodWithArrayParamTag()
+    public function testCallMethodWithArrayParamTag(): void
     {
         $result = $this->dispatcher->dispatch((string)new Request(1, 'someMethodWithArrayParamTag', ['arg' => [new Argument('whatever')]]));
         $this->assertEquals('Hello World', $result);
         $this->assertEquals($this->calls, [new MethodCall('someMethodWithArrayParamTag', [[new Argument('whatever')]])]);
     }
 
-    public function testCallMethodWithArrayParamTagOnSecondArg()
+    public function testCallMethodWithArrayParamTagOnSecondArg(): void
     {
         $result = $this->dispatcher->dispatch((string)new Request(1, 'someMethodWithArrayParamTagOnSecondArg', ['arg' => new Argument('first'), 'args' => [new Argument('second')]]));
         $this->assertEquals('Hello World', $result);
         $this->assertEquals($this->calls, [new MethodCall('someMethodWithArrayParamTagOnSecondArg', [new Argument('first'), [new Argument('second')]])]);
     }
 
-    public function testCallMethodWithDifferentlyNamedParamTag()
+    public function testCallMethodWithDifferentlyNamedParamTag(): void
     {
         $result = $this->dispatcher->dispatch((string)new Request(1, 'someMethodWithDifferentlyNamedParamTag', ['args' => [new Argument('whatever')]]));
         $this->assertEquals('Hello World', $result);
         $this->assertEquals($this->calls, [new MethodCall('someMethodWithDifferentlyNamedParamTag', [[new Argument('whatever')]])]);
     }
 
-    public function testCallMethodWithMissingArgument()
+    public function testCallMethodWithMissingArgument(): void
     {
         $result = $this->dispatcher->dispatch((string)new Request(1, 'someMethodWithDifferentlyTypedArgs', ['arg2' => 0]));
         $this->assertEquals('Hello World', $result);
@@ -79,14 +79,14 @@ final class DispatcherTest extends TestCase
         $this->assertEquals($this->calls, [new MethodCall('someMethodWithMixedTypeParam', [0 => $this->calls[0]->args[0]])]);
     }*/
 
-    public function testCallMethodWithUnionTypeParamTag()
+    public function testCallMethodWithUnionTypeParamTag(): void
     {
         $result = $this->dispatcher->dispatch((string)new Request(1, 'someMethodWithUnionTypeParamTag', ['arg' => [new Argument('whatever')]]));
         $this->assertEquals('Hello World', $result);
         $this->assertEquals($this->calls, [new MethodCall('someMethodWithUnionTypeParamTag', [[new Argument('whatever')]])]);
     }
 
-    public function testCallMethodWithTypeHintWithNamedArgsOnNestedTarget()
+    public function testCallMethodWithTypeHintWithNamedArgsOnNestedTarget(): void
     {
         $result = $this->dispatcher->dispatch((string)new Request(1, 'nestedTarget->someMethodWithTypeHint', ['arg' => new Argument('whatever')]));
         $this->assertEquals('Hello World', $result);
