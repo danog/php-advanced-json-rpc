@@ -16,20 +16,20 @@ use ReflectionNamedType;
 
 class Dispatcher
 {
-    private object $target;
+    private readonly object $target;
 
-    private string $delimiter;
+    private readonly string $delimiter;
 
     /**
      * @var array<string, ReflectionMethod>
      */
     private array $methods = [];
 
-    private DocBlockFactoryInterface $docBlockFactory;
+    private readonly DocBlockFactoryInterface $docBlockFactory;
 
-    private Types\ContextFactory $contextFactory;
+    private readonly Types\ContextFactory $contextFactory;
 
-    private JsonMapper $mapper;
+    private readonly JsonMapper $mapper;
 
     /**
      * @param object $target    The target object that should receive the method calls
