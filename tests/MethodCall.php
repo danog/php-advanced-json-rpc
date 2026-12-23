@@ -5,8 +5,8 @@ namespace AdvancedJsonRpc\Tests;
 
 class MethodCall
 {
-    public $method;
-    public $args;
+    public string $method;
+    public array $args;
 
     public function __construct(string $method, array $args)
     {
