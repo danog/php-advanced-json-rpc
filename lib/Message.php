@@ -17,9 +17,6 @@ abstract class Message implements \Stringable
 
     /**
      * Returns the appropriate Message subclass
-     *
-     * @param string $msg
-     * @return Message
      */
     public static function parse(string $msg): self
     {
