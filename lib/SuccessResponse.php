@@ -21,7 +21,6 @@ class SuccessResponse extends Response
      * A message is considered a SuccessResponse if it has an ID and either a result
      *
      * @param object $msg A decoded message body
-     * @return bool
      */
     public static function isSuccessResponse($msg): bool
     {

@@ -42,7 +42,6 @@ class Request extends Message
      * A message is considered a Request if it has an ID and a method.
      *
      * @param object $msg A decoded message body
-     * @return bool
      */
     public static function isRequest($msg): bool
     {

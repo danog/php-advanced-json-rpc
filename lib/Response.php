@@ -21,7 +21,6 @@ abstract class Response extends Message
      * A message is considered a Response if it has an ID and either a result or an error
      *
      * @param object $msg A decoded message body
-     * @return bool
      */
     public static function isResponse($msg): bool
     {
