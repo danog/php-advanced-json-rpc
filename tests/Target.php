@@ -5,9 +5,9 @@ namespace AdvancedJsonRpc\Tests;
 
 class Target
 {
-    public $nestedTarget;
+    public ?self $nestedTarget = null;
 
-    private $calls = [];
+    private array $calls = [];
 
     public function __construct(array &$calls)
     {

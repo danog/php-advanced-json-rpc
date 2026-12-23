@@ -7,6 +7,7 @@ use JsonMapper;
 use JsonMapper_Exception;
 use phpDocumentor\Reflection\DocBlock\Tags\Param;
 use phpDocumentor\Reflection\DocBlockFactory;
+use phpDocumentor\Reflection\DocBlockFactoryInterface;
 use phpDocumentor\Reflection\Type;
 use phpDocumentor\Reflection\Types;
 use ReflectionException;
@@ -15,34 +16,20 @@ use ReflectionNamedType;
 
 class Dispatcher
 {
-    /**
-     * @var object
-     */
-    private $target;
+    private readonly object $target;
+
+    private readonly string $delimiter;
 
     /**
-     * @var string
+     * @var array<string, ReflectionMethod>
      */
-    private $delimiter;
+    private array $methods = [];
 
-    /**
-     * method => ReflectionMethod[]
-     *
-     * @var ReflectionMethod
-     */
-    private $methods;
+    private readonly DocBlockFactoryInterface $docBlockFactory;
 
-    /**
-     * @var \phpDocumentor\Reflection\DocBlockFactory
-     */
-    private $docBlockFactory;
+    private readonly Types\ContextFactory $contextFactory;
 
-    /**
-     * @var \phpDocumentor\Reflection\Types\ContextFactory
-     */
-    private $contextFactory;
-
-    private JsonMapper $mapper;
+    private readonly JsonMapper $mapper;
 
     /**
      * @param object $target    The target object that should receive the method calls
