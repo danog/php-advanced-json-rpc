@@ -22,17 +22,16 @@ class Error extends Exception
      */
     public $message;
 
-    /**
-     * A Primitive or Structured value that contains additional information about the error. This may be omitted. The
-     * value of this member is defined by the Server (e.g. detailed error information, nested errors etc.).
-     *
-     * @var mixed
-     */
-    public $data;
-
-    public function __construct(string $message, int $code, $data = null, ?Throwable $previous = null)
-    {
+    public function __construct(
+        string $message,
+        int $code,
+        /**
+         * A Primitive or Structured value that contains additional information about the error. This may be omitted. The
+         * value of this member is defined by the Server (e.g. detailed error information, nested errors etc.).
+         */
+        public mixed $data = null,
+        ?Throwable $previous = null,
+    ) {
         parent::__construct($message, $code, $previous);
-        $this->data = $data;
     }
 }

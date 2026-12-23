@@ -10,14 +10,6 @@ namespace AdvancedJsonRpc;
 abstract class Response extends Message
 {
     /**
-     * This member is REQUIRED. It MUST be the same as the value of the id member in the Request Object. If there was an
-     * error in detecting the id in the Request object (e.g. Parse error/Invalid Request), it MUST be Null.
-     *
-     * @var int|string
-     */
-    public $id;
-
-    /**
      * A message is considered a Response if it has an ID and either a result or an error
      *
      * @param object $msg A decoded message body
@@ -32,8 +24,12 @@ abstract class Response extends Message
      * @param mixed $result
      * @param ResponseError $error
      */
-    public function __construct($id)
-    {
-        $this->id = $id;
+    public function __construct(
+        /**
+         * This member is REQUIRED. It MUST be the same as the value of the id member in the Request Object. If there was an
+         * error in detecting the id in the Request object (e.g. Parse error/Invalid Request), it MUST be Null.
+         */
+        public int|float|string|null $id,
+    ) {
     }
 }

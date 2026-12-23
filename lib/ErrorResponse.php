@@ -10,14 +10,6 @@ namespace AdvancedJsonRpc;
 class ErrorResponse extends Response
 {
     /**
-     * This member is REQUIRED on error. This member MUST NOT exist if there was no error triggered during invocation.
-     * The value for this member MUST be an Object as defined in section 5.1.
-     *
-     * @var \AdvancedJsonRpc\Error
-     */
-    public $error;
-
-    /**
      * A message is considered a Response if it has an ID and either a result or an error
      *
      * @param object $msg A decoded message body
@@ -30,9 +22,14 @@ class ErrorResponse extends Response
     /**
      * @param int|string $id
      */
-    public function __construct($id, Error $error)
-    {
+    public function __construct(
+        $id,
+        /**
+         * This member is REQUIRED on error. This member MUST NOT exist if there was no error triggered during invocation.
+         * The value for this member MUST be an Object as defined in section 5.1.
+         */
+        public Error $error,
+    ) {
         parent::__construct($id);
-        $this->error = $error;
     }
 }
