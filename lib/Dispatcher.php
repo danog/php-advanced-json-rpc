@@ -80,10 +80,10 @@ class Dispatcher
         // For simple methods like initialize, shutdown, exit, this loop will simply not be entered and $obj will be
         // the target
         foreach ($parts as $part) {
-            if (!isset($obj->$part)) {
+            if (!isset($obj->{$part})) {
                 throw new Error("Method {$msg->method} is not implemented", ErrorCode::METHOD_NOT_FOUND);
             }
-            $obj = $obj->$part;
+            $obj = $obj->{$part};
         }
         if (!isset($this->methods[$msg->method])) {
             try {
