@@ -7,7 +7,7 @@ use StdClass;
 use PHPUnit\Framework\TestCase;
 use AdvancedJsonRpc\{Message, Request, Response, SuccessResponse, ErrorResponse, Notification};
 
-class MessageTest extends TestCase
+final class MessageTest extends TestCase
 {
     public function testParseRequest()
     {

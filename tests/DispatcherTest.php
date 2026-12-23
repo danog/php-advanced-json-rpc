@@ -7,7 +7,7 @@ use StdClass;
 use PHPUnit\Framework\TestCase;
 use AdvancedJsonRpc\{Dispatcher, Request};
 
-class DispatcherTest extends TestCase
+final class DispatcherTest extends TestCase
 {
     private $calls;
     private $callsOfNestedTarget;
