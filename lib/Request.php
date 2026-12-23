@@ -30,7 +30,7 @@ class Request extends Message
          * not included it is assumed to be a notification. The value SHOULD normally not be NULL and Numbers SHOULD NOT
          * contain fractional parts.
          */
-        public int|string|null $id,
+        public int|float|string|null $id,
         /**
          * A String containing the name of the method to be invoked. Method names that begin with the word rpc followed by a
          * period character (U+002E or ASCII 46) are reserved for rpc-internal methods and extensions and MUST NOT be used

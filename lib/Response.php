@@ -30,7 +30,7 @@ abstract class Response extends Message
          * This member is REQUIRED. It MUST be the same as the value of the id member in the Request Object. If there was an
          * error in detecting the id in the Request object (e.g. Parse error/Invalid Request), it MUST be Null.
          */
-        public int|string|null $id,
+        public int|float|string|null $id,
     ) {
     }
 }
