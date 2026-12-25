@@ -158,7 +158,7 @@ class Dispatcher
             }
         }
         ksort($args);
-        return $obj->$fn(...$args);
+        return $obj->{$fn}(...$args);
     }
 
     /**
