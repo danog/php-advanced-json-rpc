@@ -35,7 +35,7 @@ class Dispatcher
      * @param object $target    The target object that should receive the method calls
      * @param string $delimiter A delimiter for method calls on properties, for example someProperty->someMethod
      */
-    public function __construct($target, $delimiter = '->')
+    public function __construct(object $target, string $delimiter = '->')
     {
         $this->target = $target;
         $this->delimiter = $delimiter;
