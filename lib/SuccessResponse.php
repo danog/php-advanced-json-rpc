@@ -21,7 +21,6 @@ class SuccessResponse extends Response
 
     /**
      * @param int|string $id
-     * @param mixed $result
      */
     public function __construct(
         $id,
