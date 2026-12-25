@@ -8,10 +8,8 @@ namespace AdvancedJsonRpc\Tests;
  */
 class Argument
 {
-    public ?string $aProperty;
-
-    public function __construct(?string $aProperty = null)
-    {
-        $this->aProperty = $aProperty;
+    public function __construct(
+        public ?string $aProperty = null,
+    ) {
     }
 }
