@@ -17,7 +17,7 @@ class Notification extends Message
      *
      * @param object $msg A decoded message body
      */
-    public static function isNotification($msg): bool
+    public static function isNotification(mixed $msg): bool
     {
         return is_object($msg) && !property_exists($msg, 'id') && isset($msg->method);
     }

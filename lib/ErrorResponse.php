@@ -14,16 +14,13 @@ class ErrorResponse extends Response
      *
      * @param object $msg A decoded message body
      */
-    public static function isErrorResponse($msg): bool
+    public static function isErrorResponse(mixed $msg): bool
     {
         return is_object($msg) && isset($msg->id) && isset($msg->error);
     }
 
-    /**
-     * @param int|string $id
-     */
     public function __construct(
-        $id,
+        int|float|string|null $id,
         /**
          * This member is REQUIRED on error. This member MUST NOT exist if there was no error triggered during invocation.
          * The value for this member MUST be an Object as defined in section 5.1.

@@ -13,7 +13,7 @@ class Request extends Message
      *
      * @param object $msg A decoded message body
      */
-    public static function isRequest($msg): bool
+    public static function isRequest(mixed $msg): bool
     {
         return is_object($msg) && property_exists($msg, 'id') && isset($msg->method);
     }

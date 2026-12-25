@@ -50,7 +50,7 @@ class Dispatcher
      * @param string|object $msg The incoming message
      * @return mixed
      */
-    public function dispatch($msg)
+    public function dispatch(string|object $msg)
     {
         if (is_string($msg)) {
             $msg = json_decode($msg);
