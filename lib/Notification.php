@@ -17,14 +17,11 @@ class Notification extends Message
      *
      * @param object $msg A decoded message body
      */
-    public static function isNotification($msg): bool
+    public static function isNotification(mixed $msg): bool
     {
         return is_object($msg) && !property_exists($msg, 'id') && isset($msg->method);
     }
 
-    /**
-     * @param mixed $params
-     */
     public function __construct(
         /**
          * A String containing the name of the method to be invoked. Method names that begin with the word rpc followed by a

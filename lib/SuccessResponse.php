@@ -14,17 +14,13 @@ class SuccessResponse extends Response
      *
      * @param object $msg A decoded message body
      */
-    public static function isSuccessResponse($msg): bool
+    public static function isSuccessResponse(mixed $msg): bool
     {
         return is_object($msg) && property_exists($msg, 'id') && property_exists($msg, 'result');
     }
 
-    /**
-     * @param int|string $id
-     * @param mixed $result
-     */
     public function __construct(
-        $id,
+        int|float|string|null $id,
         /**
          * This member is REQUIRED on success. This member MUST NOT exist if there was an error invoking the method. The
          * value of this member is determined by the method invoked on the Server.

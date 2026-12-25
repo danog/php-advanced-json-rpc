@@ -14,7 +14,7 @@ abstract class Response extends Message
      *
      * @param object $msg A decoded message body
      */
-    public static function isResponse($msg): bool
+    public static function isResponse(mixed $msg): bool
     {
         return is_object($msg) && property_exists($msg, 'id') && (property_exists($msg, 'result') || isset($msg->error));
     }

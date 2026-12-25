@@ -35,7 +35,7 @@ class Dispatcher
      * @param object $target    The target object that should receive the method calls
      * @param string $delimiter A delimiter for method calls on properties, for example someProperty->someMethod
      */
-    public function __construct($target, $delimiter = '->')
+    public function __construct(object $target, string $delimiter = '->')
     {
         $this->target = $target;
         $this->delimiter = $delimiter;
@@ -50,7 +50,7 @@ class Dispatcher
      * @param string|object $msg The incoming message
      * @return mixed
      */
-    public function dispatch($msg)
+    public function dispatch(string|object $msg)
     {
         if (is_string($msg)) {
             $msg = json_decode($msg);
@@ -158,7 +158,7 @@ class Dispatcher
             }
         }
         ksort($args);
-        return $obj->$fn(...$args);
+        return $obj->{$fn}(...$args);
     }
 
     /**

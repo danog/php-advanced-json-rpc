@@ -40,6 +40,20 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
 
+  rector:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: 8.3
+
+      - uses: ramsey/composer-install@v1
+
+      - run: vendor/bin/rector --dry-run
+
   release:
     needs: test
     if: github.repository_owner == 'felixfbecker' && github.event_name == 'push' && github.ref == 'refs/heads/master'
