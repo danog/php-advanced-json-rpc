@@ -34,7 +34,7 @@ jobs:
           dependency-versions: ${{ matrix.deps }}
           composer-options: ${{ matrix.composer-options }}
 
-      - run: vendor/bin/phpunit --coverage-clover=coverage.xml --whitelist lib --bootstrap vendor/autoload.php tests
+      - run: vendor/bin/phpunit --coverage-clover=coverage.xml --coverage-filter lib --bootstrap vendor/autoload.php tests
 
       - uses: codecov/codecov-action@v5
         with:
